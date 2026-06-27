@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraLens Premium — Elite Content Intelligence Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Plus+Jakarta+Sans:wght=300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .royal-title { font-family: 'Cinzel', serif; }
+        .glass-panel { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px); }
+        .gold-gradient { background: linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #78350F 100%); }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-gray-200 min-h-screen flex flex-col selection:bg-amber-500 selection:text-black">
+
+<nav class="glass-panel border-b border-gray-800/80 sticky top-0 z-50 px-6 py-4 shadow-2xl">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center shadow-lg shadow-amber-500/10">
+                <i class="fa-solid fa-crown text-black text-lg"></i>
+            </div>
+            <div>
+                <span class="royal-title text-2xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500">AURALENS</span>
+                <span class="text-[9px] block uppercase tracking-[0.25em] text-amber-500 font-bold pl-0.5">Premium Engine</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-6 text-sm text-gray-400 font-medium">
+            <a href="/"
+               class="hover:text-amber-400 border-b-2 border-transparent pb-1 transition-all duration-200 ease-out">Intelligence
+                Engine</a>
+            <a href="/matrix"
+               class="text-white border-b-2 border-amber-500 pb-1 font-bold transition-all duration-300 ease-out">Search
+                Directory</a>
+            <a href="/docs"
+               class="hover:text-amber-400 border-b-2 border-transparent pb-1 transition-all duration-200 ease-out">Developer
+                Sandbox</a>
+            <div class="h-4 w-[1px] bg-gray-800"></div>
+            <div class="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full text-xs text-amber-400 font-mono">
+                <i class="fa-solid fa-user-gear animate-pulse"></i>
+                <span>Architect: Mahesh Singh</span>
+            </div>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container mx-auto px-4 py-10 max-w-7xl flex-1">
+
+    <header class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.4em] text-amber-500/90 block mb-3">Cinema Vector Core v4.14</span>
+        <h1 class="text-4xl md:text-5xl font-light tracking-tight text-white">
+            Semantic Predictive Recommender
+        </h1>
+        <p class="text-gray-400 mt-3 max-w-xl mx-auto text-sm">
+            Discover mathematical hidden relationships across premium cinematic vectors, curated instantly via hybrid
+            token distribution models.
+        </p>
+    </header>
+
+    <div class="glass-panel rounded-2xl p-6 shadow-2xl max-w-3xl mx-auto mb-12 border border-gray-800 shadow-amber-500/[0.02] relative z-30">
+        <form id="recommendationForm" action="/" method="POST" class="flex flex-col sm:flex-row gap-4">
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-gray-500 text-sm"></i>
+                <input
+                        type="text"
+                        id="movie_input"
+                        name="movie_input"
+                        autocomplete="off"
+                        placeholder="Search any movie name..."
+                        required
+                        class="w-full pl-11 pr-4 py-3.5 bg-gray-950/80 border border-gray-800 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white placeholder-gray-500 transition-all duration-200 text-sm"
+                >
+                <div id="suggestionBox"
+                     class="absolute left-0 right-0 mt-2 bg-gray-950 border border-gray-800 rounded-xl overflow-hidden shadow-2xl z-50 hidden text-xs divide-y divide-gray-900"></div>
+            </div>
+            <button type="submit"
+                    class="gold-gradient hover:opacity-90 text-black font-bold px-8 py-3.5 rounded-xl transition duration-300 shadow-lg flex items-center justify-center gap-2 text-sm whitespace-nowrap">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Search Movie
+            </button>
+        </form>
+        {% if error %}
+        <div class="flex items-center gap-2 text-red-400 mt-4 text-xs font-medium bg-red-500/10 border border-red-500/20 px-4 py-2 rounded-lg">
+            <i class="fa-solid fa-circle-exclamation"></i> {{ error }}
+        </div>
+        {% endif %}
+    </div>
+
+    {% if not target %}
+    <div class="text-center py-16 glass-panel border border-dashed border-gray-800 rounded-2xl max-w-3xl mx-auto">
+        <div class="w-16 h-16 rounded-full bg-gray-900 flex items-center justify-center mx-auto mb-4 border border-gray-800">
+            <i class="fa-solid fa-terminal text-amber-500/60 text-xl"></i>
+        </div>
+        <h3 class="text-lg font-medium text-gray-300">Engine in Standby</h3>
+        <p class="text-xs text-gray-500 mt-1 max-w-sm mx-auto">Input an official global catalog media entry above to
+            pull structural cosine clusters and target metadata vectors.</p>
+    </div>
+    {% else %}
+
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <div class="lg:col-span-5 space-y-6">
+            <div class="bg-gradient-to-br from-[#121824] to-[#0e131f] p-6 rounded-2xl border border-amber-500/30 shadow-2xl relative overflow-hidden">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-crosshairs text-xs"></i> Target Vector Focus
+                </span>
+                <h2 class="text-3xl font-bold text-white mt-2 tracking-tight">{{ target.title }}</h2>
+                <div class="grid grid-cols-2 gap-4 mt-5 pt-4 border-t border-gray-800/80">
+                    <div class="bg-gray-950/50 p-3 rounded-xl border border-gray-800/50">
+                        <span class="text-[11px] text-gray-500 uppercase block tracking-wider">Base Quality</span>
+                        <span class="text-lg font-bold text-amber-400">⭐ {{ target.vote_average }}<span
+                                class="text-xs text-gray-500 font-normal">/10</span></span>
+                    </div>
+                    <div class="bg-gray-950/50 p-3 rounded-xl border border-gray-800/50">
+                        <span class="text-[11px] text-gray-500 uppercase block tracking-wider">Popularity Rate</span>
+                        <span class="text-lg font-bold text-gray-200">📈 {{ target.popularity }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex justify-between items-center px-1">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-amber-500"></i> Top 5 Nearest Neighbors
+                    </h3>
+                    <span class="text-[10px] text-gray-500 font-mono">Sorted via hybrid metrics</span>
+                </div>
+
+                {% for movie in recommendations %}
+                <div class="glass-panel p-5 rounded-2xl border border-gray-800/80 shadow-md hover:border-amber-500/20 transition-all duration-300">
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="space-y-1 flex-1">
+                            <h4 class="font-bold text-white text-base tracking-tight">
+                                {{ movie.title }}
+                            </h4>
+                            <p class="text-xs text-gray-500 flex items-center gap-1">
+                                <i class="fa-solid fa-tags text-[10px]"></i> {{ movie.genres }}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <a href="https://www.imdb.com/find?q={{ movie.title | urlencode }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-[10px] px-2 py-1.5 rounded-lg flex items-center gap-1 transition-all duration-200 shadow-md"
+                               title="Open Profile on IMDb Website">
+                                <span>IMDb</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
+                            </a>
+                            <span class="bg-amber-500/10 text-amber-400 text-xs font-mono font-bold px-2.5 py-1.5 rounded-xl border border-amber-500/20 whitespace-nowrap">
+                                {{ movie.match_percentage }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 mt-4 border-t border-gray-950 pt-3 text-xs text-gray-400 font-mono">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-regular fa-star text-amber-500"></i>
+                            <span>Rating: <strong class="text-gray-200">{{ movie.vote_average }}</strong> <span
+                                    class="text-gray-600">({{ movie.vote_count }})</span></span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-line text-blue-400"></i>
+                            <span>Pop: <strong class="text-gray-200">{{ movie.popularity }}</strong></span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+            <div class="glass-panel p-6 rounded-2xl border border-gray-800 shadow-xl">
+                <div class="flex items-center gap-2 mb-4 border-b border-gray-800 pb-3">
+                    <i class="fa-solid fa-chart-bar text-amber-500 text-sm"></i>
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Cluster Proximity Distributions
+                        (%)</h3>
+                </div>
+                <div class="h-64">
+                    <canvas id="matchChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl border border-gray-800 shadow-xl">
+                <div class="flex items-center gap-2 mb-4 border-b border-gray-800 pb-3">
+                    <i class="fa-solid fa-circle-nodes text-amber-500 text-sm"></i>
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Spatial Index Mapping
+                        Matrix</h3>
+                </div>
+                <div class="h-72">
+                    <canvas id="matrixChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const titles = [{% for m in recommendations %}{{ m.title | tojson | safe }},{% endfor %}];
+ const rawScores = [{% for m in recommendations %}{{ m.similarity_raw }},{% endfor %}];
+ const ratings = [{% for m in recommendations %}{{ m.vote_average }},{% endfor %}];
+ const popularities = [{% for m in recommendations %}{{ m.popularity }},{% endfor %}];
+
+ const targetTitle = {{ target.title | tojson | safe }};
+         const targetRating = {{ target.vote_average }};
+         const targetPop = {{ target.popularity }} ;
+
+         const percentageData = rawScores.map(score => Math.min(Math.round((score / 0.50) * 100), 100));
+
+         new Chart(document.getElementById('matchChart'), {
+             type: 'bar',
+             data: {
+                 labels: titles,
+                 datasets: [{
+                     label: 'Calculated Proximity Strength',
+                     data: percentageData,
+                     backgroundColor: 'rgba(245, 158, 11, 0.65)',
+                     borderColor: '#F59E0B',
+                     borderWidth: 1.5,
+                     borderRadius: 6,
+                     barThickness: 20
+                 }]
+             },
+             options: {
+                 indexAxis: 'y',
+                 responsive: true,
+                 maintainAspectRatio: false,
+                 plugins: { legend: { display: false } },
+                 scales: {
+                     x: { min: 0, max: 100, grid: { color: 'rgba(55, 65, 81, 0.4)' }, ticks: { color: '#6B7280', callback: val => val + '%' } },
+                     y: { grid: { display: false }, ticks: { color: '#E5E7EB', font: { weight: '600' } } }
+                 }
+             }
+         });
+
+         const scatterData = titles.map((title, i) => ({ x: ratings[i], y: popularities[i], label: title }));
+         new Chart(document.getElementById('matrixChart'), {
+             type: 'scatter',
+             data: {
+                 datasets: [
+                     { label: 'Computed Cluster Variants', data: scatterData, backgroundColor: '#3b82f6', borderColor: '#2563eb', pointRadius: 8, pointHoverRadius: 11 },
+                     { label: `Anchor Matrix: ${targetTitle}`, data: [{ x: targetRating, y: targetPop, label: targetTitle }], backgroundColor: '#ef4444', borderColor: '#b91c1c', pointRadius: 12, pointStyle: 'rectRot', pointHoverRadius: 14 }
+                 ]
+             },
+             options: {
+                 responsive: true,
+                 maintainAspectRatio: false,
+                 plugins: {
+                     legend: { labels: { color: '#9CA3AF', font: { size: 11 } } },
+                     tooltip: { callbacks: { label: (ctx) => ` ${ctx.raw.label} (Rating: ${ctx.raw.x}, Pop: ${ctx.raw.y})` } }
+                 },
+                 scales: {
+                     x: { title: { display: true, text: 'Metadata Vector User Rating Score', color: '#4B5563' }, grid: { color: 'rgba(55, 65, 81, 0.4)' }, ticks: { color: '#6B7280' } },
+                     y: { title: { display: true, text: 'System Popularity Index Scaling Curves', color: '#4B5563' }, grid: { color: 'rgba(55, 65, 81, 0.4)' }, ticks: { color: '#6B7280' } }
+                 }
+             }
+         });
+    </script>
+    {% endif %}
+
+</div>
+
+<script>
+    const movieInput = document.getElementById('movie_input');
+    const suggestionBox = document.getElementById('suggestionBox');
+    let debounceTimer;
+
+    movieInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        const query = movieInput.value.trim();
+
+        if (query.length < 2) {
+            suggestionBox.classList.add('hidden');
+            return;
+        }
+
+        debounceTimer = setTimeout(() => {
+            fetch(`/api/suggest?q=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(matches => {
+                    if (matches.length === 0) {
+                        suggestionBox.classList.add('hidden');
+                        return;
+                    }
+                    suggestionBox.innerHTML = matches.map(title => {
+                        // FIXED: Double-escapes quotes securely for safer HTML template processing
+                        const cleanTitle = title.replace(/'/g, "\\'");
+                        return `
+                            <div class="p-3 hover:bg-gray-800/80 cursor-pointer text-gray-300 hover:text-amber-400 font-medium transition-colors"
+                                 onclick="selectAutocompleteSuggestion('${cleanTitle}')">
+                                <i class="fa-solid fa-clock-rotate-left mr-2 text-gray-600 text-[10px]"></i>${title.replace(/\\'/g, "'")}
+                            </div>
+                        `;
+                    }).join('');
+                    suggestionBox.classList.remove('hidden');
+                })
+                .catch(() => suggestionBox.classList.add('hidden'));
+        }, 150);
+    });
+
+    function selectAutocompleteSuggestion(val) {
+        movieInput.value = val;
+        suggestionBox.classList.add('hidden');
+        document.getElementById('recommendationForm').submit();
+    }
+
+    document.addEventListener('click', (e) => {
+        if (e.target !== movieInput) suggestionBox.classList.add('hidden');
+    });
+</script>
+
+<footer class="glass-panel border-t border-gray-800/80 mt-16 px-6 py-8 text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="space-y-1 text-center md:text-left">
+            <p class="font-bold tracking-wider text-gray-400 uppercase text-[10px]">AuraLens Premium Platform Suite</p>
+            <p>&copy; 2026 AuraLens Architecture. All global vector matrices reserved.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-gray-950 px-4 py-2 rounded-xl border border-gray-800/80 font-mono text-[10px]">
+            <span>System Pipeline Core engineered by:</span>
+            <span class="text-amber-400 font-bold tracking-widest uppercase hover:text-amber-300 transition-colors duration-200">MAHESH BENIWAL</span>
+        </div>
+        <div class="flex gap-4 text-[13px]">
+            <a href="#" class="hover:text-amber-400 transition-colors duration-200" title="Secure Core Logs"><i
+                    class="fa-solid fa-shield-halved"></i></a>
+            <a href="#" class="hover:text-amber-400 transition-colors duration-200"
+               title="Local System Cluster State"><i class="fa-solid fa-server"></i></a>
+            <a href="#" class="hover:text-amber-400 transition-colors duration-200"
+               title="Global Database Terminal Link"><i class="fa-solid fa-database"></i></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

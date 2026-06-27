@@ -1,0 +1,14 @@
+
+
+movie_recommend/
+│
+├── app.py                              <-- My backend server code
+├── matrix_service.py
+├── movies_clean_production.csv           <-- The clean CSV from the sidebar
+├── vectorizer.pkl                         <-- The vectorizer file from the sidebar
+├── vector_matrix.pkl                       <-- The matrix file from your sidebar
+│
+└── templates/                               <-- Folder I created
+    ├── index.html                         <-- My UI layout code
+    ├── matrix.html
+    └── docs.html

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraLens Premium — API Endpoint Specification Docs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Plus+Jakarta+Sans:wght=300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .royal-title { font-family: 'Cinzel', serif; }
+        .glass-panel { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px); }
+        .gold-gradient { background: linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #78350F 100%); }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-gray-200 min-h-screen flex flex-col selection:bg-amber-500 selection:text-black">
+
+<nav class="glass-panel border-b border-gray-800/80 sticky top-0 z-50 px-6 py-4 shadow-2xl">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center shadow-lg shadow-amber-500/10">
+                <i class="fa-solid fa-crown text-black text-lg"></i>
+            </div>
+            <div>
+                <span class="royal-title text-2xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500">AURALENS</span>
+                <span class="text-[9px] block uppercase tracking-[0.25em] text-amber-500 font-bold pl-0.5">Premium Engine</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-6 text-sm text-gray-400 font-medium">
+            <a href="/" class="hover:text-amber-400 transition-colors duration-200">Intelligence Engine</a>
+            <a href="/matrix" class="hover:text-amber-400 transition-colors duration-200">Search Directory</a>
+            <a href="/docs" class="text-white border-b-2 border-amber-500 pb-1 font-bold">Developer Sandbox</a>
+            <div class="h-4 w-[1px] bg-gray-800"></div>
+            <div class="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full text-xs text-amber-400 font-mono">
+                <i class="fa-solid fa-code-branch animate-pulse"></i>
+                <span>Architect: Mahesh Singh</span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container mx-auto px-4 py-10 max-w-5xl flex-1">
+
+    <header class="mb-10 border-b border-gray-800/60 pb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.3em] text-amber-500 font-mono block mb-2">Developer Integration Environment</span>
+        <h1 class="text-3xl font-bold text-white tracking-tight">Core API Documentation</h1>
+        <p class="text-sm text-gray-400 mt-1">Integrate the AuraLens cinematic similarity mapping calculations directly
+            into external consumer endpoints via standard REST APIs.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <div class="lg:col-span-1 space-y-6">
+            <div class="glass-panel p-5 rounded-xl border border-gray-800 shadow-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-500 font-mono">Endpoint Route</h3>
+                    <button type="button"
+                            onclick="navigator.clipboard.writeText('/api/recommend'); this.innerHTML='<i class=\'fa-solid fa-check text-emerald-400\'></i>'; setTimeout(() => this.innerHTML='<i class=\'fa-regular fa-copy\'></i>', 2000);"
+                            class="text-gray-500 hover:text-amber-400 transition-colors duration-200 text-xs px-1"
+                            title="Copy relative route path">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 bg-gray-950 p-3 rounded-lg border border-gray-800 text-xs font-mono">
+                    <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded border border-emerald-500/20 font-bold">GET</span>
+                    <span class="text-gray-300">/api/recommend</span>
+                </div>
+            </div>
+
+            <div class="glass-panel p-5 rounded-xl border border-gray-800 shadow-xl space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-500 font-mono">Query Parameters</h3>
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-mono">
+                        <span class="text-cyan-400 font-bold">title</span>
+                        <span class="text-red-400">required</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400">The explicit catalog title string used to query cosine
+                        similarity targets (e.g., <code>Inception</code>).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            <div class="glass-panel p-6 rounded-xl border border-gray-800 shadow-xl">
+                <div class="flex justify-between items-center mb-4 border-b border-gray-800 pb-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2">
+                        <i class="fa-solid fa-terminal text-amber-500"></i> Expected JSON Runtime Response Example
+                    </h3>
+                    <span class="text-[10px] text-gray-500 font-mono">application/json</span>
+                </div>
+                <pre class="bg-gray-950 p-4 rounded-lg border border-gray-900/80 font-mono text-[11px] text-emerald-400 overflow-x-auto leading-relaxed">
+{
+  "status": "success",
+  "anchor_matrix": { "title": "Star Wars", "popularity": 19.72, "vote_average": 8.21 },
+  "nearest_neighbors": [
+    {
+      "title": "The Empire Strikes Back",
+      "genres": "Adventure, Action, Science Fiction",
+      "match_percentage": "94% Core Match",
+      "similarity_raw": 0.47,
+      "popularity": 19.4,
+      "vote_average": 8.4
+    }
+  ]
+}</pre>
+            </div>
+
+            <div class="glass-panel p-6 rounded-xl border border-gray-800 shadow-xl">
+                <div class="flex items-center gap-2 mb-4 border-b border-gray-800 pb-2">
+                    <i class="fa-solid fa-play text-emerald-400 text-xs"></i>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400">Live Endpoint Sandbox
+                        Tester</h3>
+                </div>
+
+                <div class="flex gap-3 mb-4">
+                    <input type="text" id="apiTestInput"
+                           placeholder="Enter movie title (e.g., Toy Story, Interstellar)..."
+                           class="flex-1 px-4 py-2.5 bg-gray-950 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500 placeholder-gray-600">
+                    <button id="apiTestBtn" onclick="runLiveApiTest()"
+                            class="gold-gradient text-black font-bold text-xs px-5 py-2.5 rounded-xl transition duration-200 shadow-md">
+                        Execute Query
+                    </button>
+                </div>
+
+                <div class="bg-gray-950 p-4 rounded-xl border border-gray-900 font-mono text-[11px] text-emerald-400 overflow-x-auto max-h-64 hidden shadow-inner"
+                     id="apiResponseSuite">
+                    <pre id="apiResponseRaw" class="whitespace-pre-wrap break-all"></pre>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function runLiveApiTest() {
+        const title = document.getElementById('apiTestInput').value.trim();
+        const suite = document.getElementById('apiResponseSuite');
+        const display = document.getElementById('apiResponseRaw');
+        const btn = document.getElementById('apiTestBtn');
+
+        if(!title) {
+            alert("Please input a title string to test.");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Querying Matrix...";
+        display.textContent = "";
+
+        fetch(`/api/recommend?title=${encodeURIComponent(title)}`)
+            .then(res => {
+                // Catches error states like 404 cleanly before attempting resolution
+                if (!res.ok) {
+                    return res.json().then(errData => { throw errData; });
+                }
+                return res.json();
+            })
+            .then(data => {
+                suite.classList.remove('hidden');
+                display.textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(err => {
+                suite.classList.remove('hidden');
+                if (err && typeof err === 'object') {
+                    display.textContent = JSON.stringify(err, null, 2);
+                } else {
+                    display.textContent = JSON.stringify({
+                        status: "error",
+                        message: "Failed to communicate with API service engine cluster."
+                    }, null, 2);
+                }
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.textContent = "Execute Query";
+            });
+    }
+</script>
+
+<footer class="glass-panel border-t border-gray-800/80 mt-16 px-6 py-8 text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div>
+            <p class="font-bold tracking-wider text-gray-400 uppercase text-[10px]">AuraLens Premium Platform Suite</p>
+            <p>&copy; 2026 AuraLens Architecture. All rights reserved.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-gray-950 px-4 py-2 rounded-xl border border-gray-800/80 font-mono text-[10px]">
+            <span>System Pipeline Core engineered by:</span>
+            <span class="text-amber-400 font-bold tracking-widest uppercase">MAHESH BENIWAL</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
