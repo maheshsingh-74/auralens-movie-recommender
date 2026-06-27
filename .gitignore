@@ -19,7 +19,7 @@ Thumbs.db
 # Ignore heavy raw dataset source CSVs
 *.csv
 TMDB_all_movies.csv
-movies_clean_production.csv
+
 
 # Ignore Jupyter Notebook checkpoints
 .ipynb_checkpoints/
